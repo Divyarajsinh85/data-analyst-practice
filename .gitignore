@@ -120,7 +120,6 @@ ipython_config.py
 
 # pixi
 #   Similar to Pipfile.lock, it is generally recommended to include pixi.lock in version control.
-# pixi.lock
 #   Pixi creates a virtual environment in the .pixi directory, just like venv module creates one
 #   in the .venv directory. It is recommended not to include this directory in version control.
 .pixi/*
@@ -221,3 +220,30 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ============================================================
+# Project: data-analyst-practice
+# ============================================================
+
+# Secrets (keep a template .env.example if you want one)
+.env.*
+!.env.example
+
+# Raw data: large files stay local, download from Kaggle
+data/raw/*
+!data/raw/.gitkeep
+
+# Processed / generated data
+data/processed/*
+!data/processed/.gitkeep
+
+# Local databases and archives
+*.sqlite
+*.sqlite3
+*.db
+*.zip
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
