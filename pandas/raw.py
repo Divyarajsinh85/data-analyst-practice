@@ -5,7 +5,7 @@ import pandas as pd
 
 RAW = Path(__file__).resolve().parent.parent /"data"/"raw" 
 
-df = pd.read_csv(RAW/"online_retail_cleaned.csv")
+df = pd.read_csv(RAW / "online_retail_cleaned.csv", parse_dates=["invoicedate"])
 
 
 print(df.head(5))
@@ -35,7 +35,7 @@ print(df.columns.to_list())
 
 df.to_csv("data/processed/clean1.csv"  , index = False)
 
-Which 5 countries have the highest total sales?
+#Which 5 countries have the highest total sales?
 
 print(df["country"].unique())
 
@@ -53,3 +53,18 @@ print(loss)
 
 gross = df[df["is_cancelled"] == False]["total_price"].sum()
 print(round(abs(loss) / gross * 100, 2), "%")
+
+
+#dates 
+df["invoicedate"] = pd.to_datetime(df["invoicedate"])
+print(df["invoicedate"].head())
+
+sales = df[df["is_cancelled"] == False]
+weekly = sales.groupby(sales["invoicedate"].dt.to_period("W"))["total_price"].sum()
+print(weekly.nlargest(10))
+
+# best months for UK
+
+uk = sales[sales["country"] == "United Kingdom"]
+top3 = uk.groupby(uk["invoicedate"].dt.to_period("M"))["total_price"].sum().nlargest(3)
+print(top3)
